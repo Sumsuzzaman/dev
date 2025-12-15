@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <title>Daily Notes</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 Daily Notes</h1>
+
+      <hr />
+      <h2>Add a New Note</h2>
+
+      <form id="note-form" method="post">
+        {% csrf_token %} {{ myForm.as_p }}
+        <button type="submit">Add Note</button>
+      </form>
+      <hr />
+      {% if myNotes %}
+      <h2>Your Notes</h2>
+      <ul>
+        {% for note in myNotes %}
+        <li>
+          <strong>{{ note.title }}</strong> - {{ note.created_at }}<br />
+          {{ note.content }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No notes available yet. Create your first note above! ✨</p>
+      {% endif %}
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+  </body>
+</html>
